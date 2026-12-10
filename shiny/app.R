@@ -24,7 +24,7 @@ source(here::here("R", "helpers", "non_merchandise_codes.R"))
 source(here::here("shiny", "modules", "mod_overview.R"))
 source(here::here("shiny", "modules", "mod_sales.R"))
 source(here::here("shiny", "modules", "mod_products.R"))
-
+source(here::here("shiny", "modules", "mod_customers.R"))
 
 # Load feature Data
 
@@ -39,11 +39,11 @@ retail_features <- readRDS(
 library(shiny)
 
 ui <- dashboardPage(
-  
+
   dashboardHeader(
     title = "Online Retail Analytics"
   ),
-  
+
   dashboardSidebar(
     sidebarMenu(
       menuItem(
@@ -51,31 +51,31 @@ ui <- dashboardPage(
         tabName = "overview",
         icon = icon("dashboard")
       ),
-      
+
       menuItem(
         "Sales",
         tabName = "sales",
         icon = icon("chart-line")
       ),
-      
+
       menuItem(
         "Products",
         tabName = "products",
         icon = icon("box")
       ),
-      
+
       menuItem(
         "Customers",
         tabName = "customers",
         icon = icon("users")
       ),
-      
+
       menuItem(
         "Countries",
         tabName = "countries",
         icon = icon("globe")
       ),
-      
+
       menuItem(
         "Cancellations",
         tabName = "cancellations",
@@ -83,12 +83,12 @@ ui <- dashboardPage(
       )
     )
   ),
-  
+
   dashboardBody(
     tabItems(
-      
+
       # Overview
-      
+
       tabItem(
         tabName = "overview",
         h2("Executive Overview"),
@@ -98,18 +98,18 @@ ui <- dashboardPage(
         ),
         overview_ui("overview")
       ),
-      
+
       # Sales
-      
+
       tabItem(
         tabName = "sales",
         h2("Sales Performance"),
         p("Explore sales performance, revenue trends, and order activity"),
         sales_ui("sales")
       ),
-      
+
       # Products
-      
+
       tabItem(
         tabName = "products",
         h2("Products Performance"),
@@ -117,25 +117,26 @@ ui <- dashboardPage(
           "and best-performing merchandise"),
         products_ui("products")
       ),
-      
+
       # Customers
-      
+
       tabItem(
         tabName = "customers",
         h2("Customers Performance"),
-        p("Customers analysis will be added")
+        p("Customers analysis will be added"),
+        customers_ui("customers")
       ),
-      
+
       # Countries
-      
+
       tabItem(
         tabName = "countries",
         h2("Countries Performance"),
         p("Countries analysis will be added")
       ),
-      
+
       # Cancellations
-      
+
       tabItem(
         tabName = "cancellations",
         h2("Cancellations Performance"),
@@ -143,26 +144,31 @@ ui <- dashboardPage(
       )
     )
   )
-  
+
 )
 
 
 # Server
 
 server <- function(input, output, session) {
-  
+
   overview_server(
     id = "overview",
     data = retail_features
   )
-  
+
   sales_server(
     id = "sales",
     data = retail_features
   )
-  
+
   products_server(
     id = "products",
+    data = retail_features
+  )
+
+  customers_server(
+    id = "customers",
     data = retail_features
   )
 }
