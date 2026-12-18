@@ -26,6 +26,7 @@ source(here::here("shiny", "modules", "mod_sales.R"))
 source(here::here("shiny", "modules", "mod_products.R"))
 source(here::here("shiny", "modules", "mod_customers.R"))
 source(here::here("shiny", "modules", "mod_countries.R"))
+source(here::here("shiny", "modules", "mod_cancellations.R"))
 
 # Load feature Data
 
@@ -142,7 +143,8 @@ ui <- dashboardPage(
       tabItem(
         tabName = "cancellations",
         h2("Cancellations Performance"),
-        p("Cancellations analysis will be added")
+        p("Cancellations analysis will be added"),
+        cancellations_ui("cancellations")
       )
     )
   )
@@ -176,6 +178,11 @@ server <- function(input, output, session) {
 
   countries_server(
     id = "countries",
+    data = retail_features
+  )
+
+  cancellations_server(
+    id = "cancellations",
     data = retail_features
   )
 }
